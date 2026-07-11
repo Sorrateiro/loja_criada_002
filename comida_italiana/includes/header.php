@@ -1,41 +1,50 @@
-<?php 
-// Função simples para buscar o contador de itens no carrinho (Exemplo)
+<?php
 function get_carrinho_count($pdo, $usuario_id) {
-    // Consulta ao banco: Conta quantos produtos foram adicionados por este usuário
-    $stmt = $pdo->query("SELECT COUNT(*) FROM carrinho WHERE usuario_id = " . $usuario_id);
-    return $stmt->fetchColumn(); 
+    if (!$pdo || empty($usuario_id)) {
+        return 0;
+    }
+
+    try {
+        $stmt = $pdo->query("SELECT COUNT(*) FROM carrinho WHERE usuario_id = " . (int)$usuario_id);
+        return (int) $stmt->fetchColumn();
+    } catch (Exception $e) {
+        return 0;
+    }
 }
 
-// Função para buscar o contador de favoritos
 function get_favoritos_count($pdo, $usuario_id) {
-    $stmt = $pdo->query("SELECT COUNT(*) FROM favoritos WHERE usuario_id = " . $usuario_id);
-    return $stmt->fetchColumn(); 
+    if (!$pdo || empty($usuario_id)) {
+        return 0;
+    }
+
+    try {
+        $stmt = $pdo->query("SELECT COUNT(*) FROM favoritos WHERE usuario_id = " . (int)$usuario_id);
+        return (int) $stmt->fetchColumn();
+    } catch (Exception $e) {
+        return 0;
+    }
 }
 
-// Determina os contadores (Verifica se o usuário está logado antes de rodar a função)
-$carrinho_count = $_SESSION['user_id'] ? get_carrinho_count($pdo, $_SESSION['user_id']) : 0;
-$favoritos_count = $_SESSION['user_id'] ? get_favoritos_count($pdo, $_SESSION['user_id']) : 0;
-
-// Se não estiver logado, o usuário ainda pode navegar.
+$user_id = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
+$nome_usuario = isset($_SESSION['nome']) ? $_SESSION['nome'] : '';
+$carrinho_count = $user_id ? get_carrinho_count($pdo, $user_id) : 0;
+$favoritos_count = $user_id ? get_favoritos_count($pdo, $user_id) : 0;
 ?>
 <header class="site-header">
     <div class="logo">
-        <img src="./assets/images/logo.png" alt="Comida Italiana Logo">
+        <img src="assets/images/logo.svg" alt="Comida Italiana Logo">
         <h1>Comida Italiana</h1>
     </div>
     <nav>
-        <!-- Links de Categoria -->
         <a href="#pratos-dia">Pratos do Dia</a>
         <a href="#pratos-famosos">Pratos Famosos</a>
         <a href="#pratos-casa">Pratos de Casa</a>
 
-        <!-- Botões Funcionais (Sempre visíveis) -->
         <a href="carrinho.php" class="nav-btn cart-btn">🛒 Carrinho (<?php echo $carrinho_count; ?>)</a>
         <a href="favoritos.php" class="nav-btn fav-btn">❤️ Favoritos (<?php echo $favoritos_count; ?>)</a>
 
-        <!-- Login/Logout -->
-        <?php if (isset($_SESSION['user_id'])): ?>
-            <span>Bem-vindo, <?php echo htmlspecialchars($_SESSION['nome']); ?>!</span>
+        <?php if (!empty($user_id)): ?>
+            <span>Bem-vindo, <?php echo htmlspecialchars($nome_usuario); ?>!</span>
             <a href="logout.php" class="btn btn-secondary">Sair</a>
         <?php else: ?>
             <a href="login.php" class="btn btn-primary">Login</a>
@@ -43,5 +52,4 @@ $favoritos_count = $_SESSION['user_id'] ? get_favoritos_count($pdo, $_SESSION['u
     </nav>
 </header>
 
-<main class="container"> 
-<!-- O restante do conteúdo virá aqui -->
+<main class="container">

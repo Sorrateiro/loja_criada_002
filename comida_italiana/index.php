@@ -1,6 +1,13 @@
 <?php include 'includes/conexao.php'; ?>
-
-<!-- INCLUSÃO DO CABEÇALHO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comida Italiana</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 <?php include 'includes/header.php'; ?>
 
 <section id="pratos-dia" class="category-section">
@@ -10,7 +17,7 @@
         <?php for ($i = 1; $i <= 3; $i++): ?>
             <!-- Exemplo de Cartão Produto - PHP/HTML -->
             <div class="product-card" data-id="1">
-                <img src="./assets/images/prato_dia.jpg" alt="Nome do Prato">
+                <img src="assets/images/prato_dia.svg" alt="Nome do Prato">
                 <h3>Prato Fictício 1</h3>
                 <p class="description">Descrição curta...</p>
                 <span class="price">R$ 79,90</span>
@@ -43,7 +50,8 @@
 </section>
 
 
-<!-- INCLUSÃO DO RODAPÉ -->
 <?php include 'includes/footer.php'; ?>
 
-<script src="./js/script.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -5,13 +5,15 @@ define('DB_USER', 'root'); // Seu usuário do banco
 define('DB_PASS', '');     // Sua senha do banco
 define('DB_NAME', 'comida_italiana_db');
 
+$pdo = null;
+$db_error = null;
+
 try {
     $pdo = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8", 
                     DB_USER, DB_PASS);
-    // Configura o modo de erro para exceções (melhor prática)
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
-    die("Erro na conexão com o banco de dados: " . $e->getMessage());
+    $db_error = $e->getMessage();
 }
 
 // Iniciar a sessão para manter o estado do usuário
