@@ -1,0 +1,116 @@
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #f7f3e8; /* Cor de fundo italiana/creme */
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- CABEÇALHO (HEADER) --- */
+.site-header {
+    background-color: #8b0000; /* Vermelho italiano */
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky; /* Fixa no topo ao rolar a página */
+    top: 0;
+    z-index: 100;
+}
+
+.logo img {
+    height: 50px;
+    margin-right: 10px;
+}
+.logo h1 {
+    font-size: 2em;
+    display: inline-block;
+}
+
+/* --- NAVEGAÇÃO (NAV) --- */
+nav a, .nav-btn {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+/* Layout de Links e Controles */
+nav {
+    display: flex;
+    align-items: center;
+}
+/* Estiliza os contadores no header para destaque */
+.cart-btn, .fav-btn {
+    background-color: #d9534f; /* Cor de alerta/destaque */
+}
+
+/* --- GRID DE PRODUTOS (O coração do layout) --- */
+.product-grid {
+    display: grid;
+    /* Cria 3 colunas iguais, adaptando o tamanho se a tela for menor */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid #eee;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Botões de Ação */
+.product-card button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border: none;
+    background-color: #ff6347; /* Cor de ação secundária */
+    color: white;
+}
+
+/* --- ARTIGO E RODAPÉ --- */
+.article-content {
+    padding: 50px 20px;
+    margin-bottom: 40px;
+    background: #fff;
+    border-left: 4px solid #8b0000;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    padding: 30px 0;
+    margin-top: 50px;
+}
+/* ... (Adicione estilos para colunas do footer) */
+
+/* Responsividade básica */
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+        padding: 20px 5%;
+        text-align: center;
+    }
+    nav a, .nav-btn {
+        margin: 10px 10px;
+        display: block; /* Faz os links ocuparem toda a largura em mobile */
+    }
+}
