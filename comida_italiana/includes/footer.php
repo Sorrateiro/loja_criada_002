@@ -1,4 +1,3 @@
-</main><!-- Fechamento da tag main -->
 <footer>
     <div class="footer-content container">
         <div class="col-info">
@@ -14,5 +13,3 @@
         </div>
     </div>
 </footer>
-</body>
-</html>

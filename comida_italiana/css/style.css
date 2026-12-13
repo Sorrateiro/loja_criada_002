@@ -40,7 +40,7 @@ body {
 }
 
 /* --- NAVEGAÇÃO (NAV) --- */
-nav a, .nav-btn {
+nav a {
     color: white;
     text-decoration: none;
     margin-left: 20px;
@@ -53,10 +53,16 @@ nav a, .nav-btn {
 nav {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
 }
-/* Estiliza os contadores no header para destaque */
-.cart-btn, .fav-btn {
-    background-color: #d9534f; /* Cor de alerta/destaque */
+
+.logout-form {
+    display: inline;
+}
+
+.logout-form button {
+    cursor: pointer;
 }
 
 /* --- GRID DE PRODUTOS (O coração do layout) --- */
@@ -76,14 +82,50 @@ nav {
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
-/* Botões de Ação */
-.product-card button {
-    margin-top: 15px;
-    padding: 10px 20px;
-    cursor: pointer;
-    border: none;
-    background-color: #ff6347; /* Cor de ação secundária */
+.product-card img {
+    max-width: 100%;
+    height: auto;
+}
+
+.category-section {
+    padding: 30px 0;
+}
+
+.form-section {
+    max-width: 520px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.form-section form {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.form-section input,
+.form-section button {
+    padding: 10px;
+}
+
+.form-section button,
+.btn {
+    border: 0;
+    border-radius: 5px;
+    background: #8b0000;
     color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+}
+
+.form-message.error {
+    color: #8b0000;
+}
+
+.form-message.success {
+    color: #176b2c;
 }
 
 /* --- ARTIGO E RODAPÉ --- */
@@ -100,7 +142,17 @@ footer {
     padding: 30px 0;
     margin-top: 50px;
 }
-/* ... (Adicione estilos para colunas do footer) */
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.col-links a {
+    color: white;
+}
 
 /* Responsividade básica */
 @media (max-width: 768px) {
@@ -109,8 +161,12 @@ footer {
         padding: 20px 5%;
         text-align: center;
     }
-    nav a, .nav-btn {
+    nav a {
         margin: 10px 10px;
-        display: block; /* Faz os links ocuparem toda a largura em mobile */
+        display: block;
+    }
+
+    nav {
+        justify-content: center;
     }
 }
