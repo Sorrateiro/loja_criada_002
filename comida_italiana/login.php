@@ -8,7 +8,10 @@ if (usuarioLogado()) {
 
 $erro = $_SESSION['erro_login'] ?? '';
 $sucesso = $_SESSION['sucesso_cadastro'] ?? '';
+$emailBloqueado = $_SESSION['email_login_bloqueado'] ?? '';
+$bloqueadoPor = segundosBloqueioLogin($emailBloqueado);
 unset($_SESSION['erro_login'], $_SESSION['sucesso_cadastro']);
+unset($_SESSION['email_login_bloqueado']);
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -45,7 +48,11 @@ unset($_SESSION['erro_login'], $_SESSION['sucesso_cadastro']);
         <label for="senha">Senha:</label>
         <input type="password" id="senha" name="senha" required>
 
-        <button type="submit">Entrar</button>
+        <button type="submit" <?= $bloqueadoPor > 0 ? 'disabled' : '' ?>>
+            <?= $bloqueadoPor > 0
+                ? 'Bloqueado por ' . ceil($bloqueadoPor / 60) . ' minuto(s)'
+                : 'Entrar' ?>
+        </button>
     </form>
 
     <p>Ainda não tem uma conta? <a href="cadastro.php">Cadastre-se</a></p>

@@ -42,3 +42,55 @@ function validarTokenCSRF($token)
         is_string($token) &&
         hash_equals($_SESSION['csrf_token'], $token);
 }
+
+function segundosBloqueioLogin($email)
+{
+    if (!is_string($email) || $email === '') {
+        return 0;
+    }
+
+    $chave = strtolower(trim($email));
+    $tentativas = $_SESSION['tentativas_login'][$chave] ?? null;
+
+    if (!is_array($tentativas) || empty($tentativas['bloqueado_ate'])) {
+        return 0;
+    }
+
+    $restante = (int) $tentativas['bloqueado_ate'] - time();
+    if ($restante <= 0) {
+        unset($_SESSION['tentativas_login'][$chave]);
+        return 0;
+    }
+
+    return $restante;
+}
+
+function registrarFalhaLogin($email)
+{
+    $chave = strtolower(trim($email));
+    if (!isset($_SESSION['tentativas_login'])) {
+        $_SESSION['tentativas_login'] = [];
+    }
+
+    $tentativa = $_SESSION['tentativas_login'][$chave] ?? ['quantidade' => 0, 'bloqueado_ate' => null];
+    $tentativa['quantidade'] = (int) ($tentativa['quantidade'] ?? 0) + 1;
+
+    if ($tentativa['quantidade'] >= 5) {
+        $tentativa['bloqueado_ate'] = time() + (15 * 60);
+    }
+
+    $_SESSION['tentativas_login'][$chave] = $tentativa;
+
+    if (!empty($tentativa['bloqueado_ate'])) {
+        return 0;
+    }
+
+    return max(0, 5 - $tentativa['quantidade']);
+}
+
+function limparTentativasLogin($email)
+{
+    $chave = strtolower(trim($email));
+    unset($_SESSION['tentativas_login'][$chave]);
+    unset($_SESSION['email_login_bloqueado']);
+}
